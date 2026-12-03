@@ -1,0 +1,120 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #4facfe 0%, #6a5acd 50%, #8e44ad 100%);
+    background-attachment: fixed;
+    color: #fff;
+}
+
+/* App title, added with CSS only */
+body::before {
+    content: "🌤️ Weather App";
+    order: 0;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Hide the <br> tags so the flex layout stays clean */
+br {
+    display: none;
+}
+
+/* Search input */
+#input {
+    order: 1;
+    width: 100%;
+    max-width: 340px;
+    padding: 14px 20px;
+    font-size: 1rem;
+    color: #333;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    outline: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#input:focus {
+    border-color: #ffd700;
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.35);
+}
+
+/* Button */
+button {
+    order: 2;
+    margin-top: 16px;
+    padding: 12px 34px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #ff9a44, #fc6076);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(252, 96, 118, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(252, 96, 118, 0.55);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Results area (moved below the input/button using flex order) */
+#main {
+    order: 3;
+    width: 100%;
+    max-width: 340px;
+    margin-top: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Each weather result card */
+#main > div {
+    padding: 26px 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 22px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.5s ease;
+}
+
+#main > div h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
